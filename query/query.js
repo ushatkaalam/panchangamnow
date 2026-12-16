@@ -1012,7 +1012,13 @@ function loadCCYYYears(
                     {
                         return;
                     }
-
+                    //
+                    // Include only years starting from 2026
+                    //
+                    if (Number(startCCYY) < 2026)
+                    {
+                        return;
+                    }
                     if (!years.has(varsham))
                     {
                         years.set(

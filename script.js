@@ -850,6 +850,7 @@ async function loadElementColors() {
 
 
 // Loading os data
+
 async function loadsowramanamExtras(nowUTC) {
   const response = await fetch(OS_CONFIG.csv + CACHE_BUSTER);
   const text = await response.text();
@@ -857,26 +858,50 @@ async function loadsowramanamExtras(nowUTC) {
   const headers = lines[0].split(",").map(h => h.trim());
   const idx = name => headers.indexOf(name);
 
-  for (const line of lines.slice(1)) {
-    const cols = line.split(",").map(c => c.trim().replace(/\r$/, ""));
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split(",").map(c => c.trim().replace(/\r$/, ""));
     const fromUTC = parseUTC(cols, idx, OS_CONFIG.fromPrefix);
     const toUTC   = parseUTC(cols, idx, OS_CONFIG.toPrefix);
-    
-    if (fromUTC == null || toUTC == null) {
-      continue;}
-      if (nowUTC >= fromUTC && nowUTC < toUTC) {
-        const result = {};
 
-        for (const cfg of OS_CONFIG.lookups) {
-  		const colIdx = idx(cfg.column);
+    if (fromUTC == null || toUTC == null) continue;
 
-  		const code =
-    		colIdx !== -1 ? cols[colIdx]?.trim() : null;
+    if (nowUTC >= fromUTC && nowUTC < toUTC) {
+      const result = {};
 
-  		const entry =
-   	 		(code != null && code !== "") ? cfg.dict[code]: null;
-		result[cfg.key] = {code,...(entry || {})};
-	}
+      for (const cfg of OS_CONFIG.lookups) {
+        const colIdx = idx(cfg.column);
+        const code = colIdx !== -1 ? cols[colIdx]?.trim() : null;
+        const entry = (code != null && code !== "") ? cfg.dict[code] : null;
+
+        result[cfg.key] = {code, ...(entry || {})};
+      }
+
+      // Find the next Sowramanam row
+      let nextMasam = null;
+
+      for (let j = i + 1; j < lines.length; j++) {
+        const nextCols = lines[j].split(",").map(c => c.trim().replace(/\r$/, ""));
+
+        const nextFromUTC = parseUTC(nextCols, idx, OS_CONFIG.fromPrefix);
+        const nextToUTC   = parseUTC(nextCols, idx, OS_CONFIG.toPrefix);
+
+        if (nextFromUTC == null || nextToUTC == null) continue;
+
+        const masamColIdx = idx("os_masam_code");
+        const nextCode = nextCols[masamColIdx]?.trim();
+        const nextEntry = masam_data[nextCode];
+
+        nextMasam = {
+          code: nextCode,
+          ...(nextEntry || {}),
+          fromUTC: nextFromUTC
+        };
+
+        break;
+      }
+
+      result.nextMasam = nextMasam;
+
       GLOBAL_EXTRAS.sowramanam = result;
       tryRenderCombinedExtras();
       return;
@@ -1123,13 +1148,30 @@ return;
 		${getLang(ui_labels.ayanam)}: ${getLang(data.sowramanam.ayanam)}<br>
 		${getLang(ui_labels.ruthu)}: ${getLang(data.sowramanam.ruthu)}<br>
 		${getLang(ui_labels.masam)}: ${getLang(data.sowramanam.masam)}<br>
+		${nextMasamHtml}
 		${getLang(ui_labels.paksham)}: ${getLang(data.chandramanam.paksham)}<br>
 		${getLang(ui_labels.thithi)}: ${getLang(ui_labels_for_sowramanam.see_thithi_details_below)}<br>
 		${getLang(ui_labels.vaasaram)}:
 		${getLang(data.chandramanam.weekdayTrad)}<br>
+		
             `;
 
-	 // Chaandramaanam block
+				 
+		const nextMasamHtml =
+		  data.sowramanam.nextMasam &&
+		  data.sowramanam.nextMasamFromUTC != null
+			? `
+			  <br>
+			  <strong>${getLang(common_ui_labels.next)} ${getLang(ui_labels.masam)}:</strong>
+			  ${getLang(data.sowramanam.nextMasam)}<br>
+			  ${getLang(common_ui_labels.Starts_at)}:
+			  ${formatLocalDateTime(new Date(data.sowramanam.nextMasamFromUTC))}
+			  <br>
+			`
+			: "";
+		
+					
+		// Chaandramaanam block
 
 	   chandramanamDiv.innerHTML = `
 	     <strong> ${getLang(ui_labels_for_chandramanam.sankalpam_line)} </strong><br><br>

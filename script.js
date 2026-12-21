@@ -1165,7 +1165,7 @@ const nextMasamHtml =
         ${getLang(ui_labels.masam)}:
       </strong>
       ${getLang(data.sowramanam.nextMasam)}<br>
-      ${getLang(common_ui_labels.started_at)}:
+      ${getLang(common_ui_labels.starts_at)}:
       ${formatLocalDateTime(
         new Date(data.sowramanam.nextMasam.fromUTC)
       )}

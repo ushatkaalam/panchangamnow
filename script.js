@@ -437,7 +437,15 @@ const common_ui_labels = {
     te: "పేరు",
     ka: "ಹೆಸರು"
   },
-
+	
+	starts_at: {
+	  en: "Starts at",
+	  sa: "आरप्स्यते",
+	  ta: "தொடங்கும் நேரம்",
+	  te: "ప్రారంభమయ్యే సమయం",
+	  ka: "ಪ್ರಾರಂಭವಾಗುವ ಸಮಯ"
+	},
+		
   started_at: {
     en: "Started at",
     sa: "आरब्धसमयः",

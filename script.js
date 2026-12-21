@@ -1136,39 +1136,65 @@ return;
 
         function renderCombinedExtras(data) {
 
-          const chandramanamDiv = document.getElementById("thithiExtras");
-          const sowramanamDiv  = document.getElementById("sowramanamExtras");
+    const chandramanamDiv =
+        document.getElementById("thithiExtras");
 
-          if (!chandramanamDiv || !sowramanamDiv) return;
+    const sowramanamDiv =
+        document.getElementById("sowramanamExtras");
 
-          // Sowramaanam block
-            sowramanamDiv.innerHTML = `
-              <strong>${getLang(ui_labels_for_sowramanam.sankalpam_line)}</strong><br><br>
-		${getLang(ui_labels.samvatsaram)}: ${getLang(data.sowramanam.varsham)}<br>
-		${getLang(ui_labels.ayanam)}: ${getLang(data.sowramanam.ayanam)}<br>
-		${getLang(ui_labels.ruthu)}: ${getLang(data.sowramanam.ruthu)}<br>
-		${getLang(ui_labels.masam)}: ${getLang(data.sowramanam.masam)}<br>
-		${nextMasamHtml}
-		${getLang(ui_labels.paksham)}: ${getLang(data.chandramanam.paksham)}<br>
-		${getLang(ui_labels.thithi)}: ${getLang(ui_labels_for_sowramanam.see_thithi_details_below)}<br>
-		${getLang(ui_labels.vaasaram)}:
-		${getLang(data.chandramanam.weekdayTrad)}<br>
-		
-            `;
+    if (!chandramanamDiv || !sowramanamDiv) return;
 
-				 
-		const nextMasamHtml =
-		  data.sowramanam.nextMasam &&
-		  data.sowramanam.nextMasamFromUTC != null
-			? `
-			  <br>
-			  <strong>${getLang(common_ui_labels.next)} ${getLang(ui_labels.masam)}:</strong>
-			  ${getLang(data.sowramanam.nextMasam)}<br>
-			  ${getLang(common_ui_labels.Starts_at)}:
-			  ${formatLocalDateTime(new Date(data.sowramanam.nextMasamFromUTC))}
-			  <br>
-			`
-			: "";
+    // NEXT MASAM block
+    const nextMasamHtml =
+        data.sowramanam.nextMasam &&
+        data.sowramanam.nextMasam.code &&
+        data.sowramanam.nextMasam.fromUTC != null
+        ? `
+            <br>
+            <strong>
+                ${getLang(common_ui_labels.next)}
+                ${getLang(ui_labels.masam)}:
+            </strong>
+            ${getLang(data.sowramanam.nextMasam)}<br>
+
+            ${getLang(common_ui_labels.started_at)}:
+            ${formatLocalDateTime(
+                new Date(data.sowramanam.nextMasam.fromUTC)
+            )}
+            <br>
+          `
+        : "";
+
+    // Sowramaanam block
+    sowramanamDiv.innerHTML = `
+        <strong>
+            ${getLang(ui_labels_for_sowramanam.sankalpam_line)}
+        </strong><br><br>
+
+        ${getLang(ui_labels.samvatsaram)}:
+        ${getLang(data.sowramanam.varsham)}<br>
+
+        ${getLang(ui_labels.ayanam)}:
+        ${getLang(data.sowramanam.ayanam)}<br>
+
+        ${getLang(ui_labels.ruthu)}:
+        ${getLang(data.sowramanam.ruthu)}<br>
+
+        ${getLang(ui_labels.masam)}:
+        ${getLang(data.sowramanam.masam)}<br>
+
+        ${nextMasamHtml}
+
+        ${getLang(ui_labels.paksham)}:
+        ${getLang(data.chandramanam.paksham)}<br>
+
+        ${getLang(ui_labels.thithi)}:
+        ${getLang(ui_labels_for_sowramanam.see_thithi_details_below)}<br>
+
+        ${getLang(ui_labels.vaasaram)}:
+        ${getLang(data.chandramanam.weekdayTrad)}<br>
+    `;
+
 		
 					
 		// Chaandramaanam block

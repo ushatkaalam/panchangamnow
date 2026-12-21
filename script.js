@@ -1182,8 +1182,6 @@ sowramanamDiv.innerHTML = `
   ${getLang(ui_labels.masam)}:
   ${getLang(data.sowramanam.masam)}<br>
 
-  ${nextMasamHtml}
-
   ${getLang(ui_labels.paksham)}:
   ${getLang(data.chandramanam.paksham)}<br>
 
@@ -1192,6 +1190,9 @@ sowramanamDiv.innerHTML = `
 
   ${getLang(ui_labels.vaasaram)}:
   ${getLang(data.chandramanam.weekdayTrad)}<br>
+
+  ${nextMasamHtml}
+
 `;
 
 		

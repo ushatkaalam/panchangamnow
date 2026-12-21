@@ -1144,56 +1144,55 @@ return;
 
     if (!chandramanamDiv || !sowramanamDiv) return;
 
-    // NEXT MASAM block
-    const nextMasamHtml =
-        data.sowramanam.nextMasam &&
-        data.sowramanam.nextMasam.code &&
-        data.sowramanam.nextMasam.fromUTC != null
-        ? `
-            <br>
-            <strong>
-                ${getLang(common_ui_labels.next)}
-                ${getLang(ui_labels.masam)}:
-            </strong>
-            ${getLang(data.sowramanam.nextMasam)}<br>
-
-            ${getLang(common_ui_labels.started_at)}:
-            ${formatLocalDateTime(
-                new Date(data.sowramanam.nextMasam.fromUTC)
-            )}
-            <br>
-          `
-        : "";
-
-    // Sowramaanam block
-    sowramanamDiv.innerHTML = `
-        <strong>
-            ${getLang(ui_labels_for_sowramanam.sankalpam_line)}
-        </strong><br><br>
-
-        ${getLang(ui_labels.samvatsaram)}:
-        ${getLang(data.sowramanam.varsham)}<br>
-
-        ${getLang(ui_labels.ayanam)}:
-        ${getLang(data.sowramanam.ayanam)}<br>
-
-        ${getLang(ui_labels.ruthu)}:
-        ${getLang(data.sowramanam.ruthu)}<br>
-
+    
+// Build NEXT Masam HTML first
+const nextMasamHtml =
+  data.sowramanam.nextMasam &&
+  data.sowramanam.nextMasam.code &&
+  data.sowramanam.nextMasam.fromUTC != null
+    ? `
+      <br>
+      <strong>
+        ${getLang(common_ui_labels.next)}
         ${getLang(ui_labels.masam)}:
-        ${getLang(data.sowramanam.masam)}<br>
+      </strong>
+      ${getLang(data.sowramanam.nextMasam)}<br>
+      ${getLang(common_ui_labels.started_at)}:
+      ${formatLocalDateTime(
+        new Date(data.sowramanam.nextMasam.fromUTC)
+      )}
+      <br>
+    `
+    : "";
 
-        ${nextMasamHtml}
+// Sowramanam block
+sowramanamDiv.innerHTML = `
+  <strong>${getLang(ui_labels_for_sowramanam.sankalpam_line)}</strong>
+  <br><br>
 
-        ${getLang(ui_labels.paksham)}:
-        ${getLang(data.chandramanam.paksham)}<br>
+  ${getLang(ui_labels.samvatsaram)}:
+  ${getLang(data.sowramanam.varsham)}<br>
 
-        ${getLang(ui_labels.thithi)}:
-        ${getLang(ui_labels_for_sowramanam.see_thithi_details_below)}<br>
+  ${getLang(ui_labels.ayanam)}:
+  ${getLang(data.sowramanam.ayanam)}<br>
 
-        ${getLang(ui_labels.vaasaram)}:
-        ${getLang(data.chandramanam.weekdayTrad)}<br>
-    `;
+  ${getLang(ui_labels.ruthu)}:
+  ${getLang(data.sowramanam.ruthu)}<br>
+
+  ${getLang(ui_labels.masam)}:
+  ${getLang(data.sowramanam.masam)}<br>
+
+  ${nextMasamHtml}
+
+  ${getLang(ui_labels.paksham)}:
+  ${getLang(data.chandramanam.paksham)}<br>
+
+  ${getLang(ui_labels.thithi)}:
+  ${getLang(ui_labels_for_sowramanam.see_thithi_details_below)}<br>
+
+  ${getLang(ui_labels.vaasaram)}:
+  ${getLang(data.chandramanam.weekdayTrad)}<br>
+`;
 
 		
 					

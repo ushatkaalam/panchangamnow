@@ -438,8 +438,8 @@ const common_ui_labels = {
     ka: "ಹೆಸರು"
   },
 	
-	starts_at: {
-	  en: "Starts at",
+	starts_on: {
+	  en: "Starts on",
 	  sa: "आरप्स्यते",
 	  ta: "தொடங்கும் நேரம்",
 	  te: "ప్రారంభమయ్యే సమయం",
@@ -1165,7 +1165,7 @@ const nextMasamHtml =
         ${getLang(ui_labels.masam)}:
       </strong>
       ${getLang(data.sowramanam.nextMasam)}<br>
-      ${getLang(common_ui_labels.starts_at)}:
+      ${getLang(common_ui_labels.starts_on)}:
       ${formatLocalDateTime(
         new Date(data.sowramanam.nextMasam.fromUTC)
       )}

@@ -124,7 +124,7 @@ function createAppCredits()
 
         appCredits.id = "appCredits";
 
-        //appCredits.style.textAlign = "center";
+        appCredits.style.textAlign = "center";
         appCredits.style.fontSize = "0.85em";
         appCredits.style.fontStyle = "italic";
         appCredits.style.lineHeight = "1.5";

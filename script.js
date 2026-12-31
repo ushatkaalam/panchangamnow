@@ -1115,7 +1115,7 @@ return;
 	  appCredits = document.createElement("div");
 	  appCredits.id = "appCredits";
 	
-	  appCredits.style.textAlign = "center";
+	  //appCredits.style.textAlign = "center";
 	  appCredits.style.fontSize = "0.85em";
 	  appCredits.style.lineHeight = "1.5";
 	  appCredits.style.marginTop = "5px";
@@ -1126,7 +1126,7 @@ return;
 	}
 	
 	appCredits.innerHTML = `
-	  <div>Software designed, developed and maintained by Ashok Krishnamoorthy</div>
+	  <div>Software designed, developed and maintained by Ashok Krishnamoorthy, Portland, OR, USA</div>
 	`;
   document.getElementById("nowTime").innerHTML = `
     <b>${getLang(ui_labels_app.current_datetime)}:</b>

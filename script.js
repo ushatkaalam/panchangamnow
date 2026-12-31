@@ -1103,9 +1103,31 @@ return;
     hour12: true
   });
 
-  document.getElementById("appTitle").innerHTML =
-    `${getLang(ui_labels_app.title_prefix)} ${getLang(ui_labels_app.now)}`;
+  const appTitleElement = document.getElementById("appTitle");
 
+	appTitleElement.innerHTML =
+	  `${getLang(ui_labels_app.title_prefix)} ${getLang(ui_labels_app.now)}`;
+	
+	// Software attribution and contact information
+	let appCredits = document.getElementById("appCredits");
+	
+	if (!appCredits) {
+	  appCredits = document.createElement("div");
+	  appCredits.id = "appCredits";
+	
+	  appCredits.style.textAlign = "center";
+	  appCredits.style.fontSize = "0.85em";
+	  appCredits.style.lineHeight = "1.5";
+	  appCredits.style.marginTop = "5px";
+	  appCredits.style.marginBottom = "8px";
+	  appCredits.style.fontStyle = "italic";
+	
+	  appTitleElement.insertAdjacentElement("afterend", appCredits);
+	}
+	
+	appCredits.innerHTML = `
+	  <div>Software designed, developed and maintained by Ashok Krishnamoorthy</div>
+	`;
   document.getElementById("nowTime").innerHTML = `
     <b>${getLang(ui_labels_app.current_datetime)}:</b>
     ${formattedDateTime}

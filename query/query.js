@@ -101,7 +101,47 @@ function updateCurrentDateTime()
 }
 
 updateCurrentDateTime();
+//
+// Software attribution and contact information
+//
+function createAppCredits()
+{
+    const currentDateTime =
+        document.getElementById("currentDateTime");
 
+    if (!currentDateTime)
+    {
+        return;
+    }
+
+    let appCredits =
+        document.getElementById("appCredits");
+
+    if (!appCredits)
+    {
+        appCredits =
+            document.createElement("div");
+
+        appCredits.id = "appCredits";
+
+        appCredits.style.textAlign = "center";
+        appCredits.style.fontSize = "0.85em";
+        appCredits.style.fontStyle = "italic";
+        appCredits.style.lineHeight = "1.5";
+        appCredits.style.marginTop = "5px";
+        appCredits.style.marginBottom = "8px";
+
+        appCredits.innerHTML = `
+            <div>Software designed, developed and maintained by Ashok Krishnamoorthy.</div>
+            <div>Contact info: 32ashok@gmail.com</div>
+        `;
+
+        currentDateTime.insertAdjacentElement(
+            "beforebegin",
+            appCredits
+        );
+    }
+}
 setInterval(
     updateCurrentDateTime,
     1000
@@ -264,7 +304,7 @@ function populateMonthDropdown(
 document.addEventListener(
     "DOMContentLoaded",
     function()
-    {
+    {        createAppCredits();
         //
         // Connect buttons
         //

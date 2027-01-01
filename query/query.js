@@ -128,7 +128,7 @@ function createAppCredits()
         appCredits.style.width = "100%";
         appCredits.style.textAlign = "center";
         
-        appCredits.style.fontSize = "0.85em";
+        appCredits.style.fontSize = "2.0em";
         appCredits.style.fontStyle = "italic";
         appCredits.style.lineHeight = "1.5";
         appCredits.style.marginTop = "5px";
@@ -138,7 +138,8 @@ function createAppCredits()
         appCredits.style.marginBottom = "8px";
 
         appCredits.innerHTML = `
-            <div>Software designed, developed and maintained by Ashok Krishnamoorthy, Portland, OR, USA</div>
+            <div>Software designed, developed and maintained by</div>
+            <div>Ashok Krishnamoorthy, Portland, OR, USA</div>
         `;
 
         currentDateTime.insertAdjacentElement(

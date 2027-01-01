@@ -1129,7 +1129,8 @@ return;
 	}
 	
 	appCredits.innerHTML = `
-	  <div>Software designed, developed and maintained by Ashok Krishnamoorthy, Portland, OR, USA</div>
+	  <div>Software designed, developed and maintained by</div>
+	  <div>Ashok Krishnamoorthy, Portland, OR, USA</div>
 	`;
   document.getElementById("nowTime").innerHTML = `
     <b>${getLang(ui_labels_app.current_datetime)}:</b>

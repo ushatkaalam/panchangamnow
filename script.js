@@ -1106,7 +1106,10 @@ return;
   const appTitleElement = document.getElementById("appTitle");
 
 	appTitleElement.innerHTML =
-	  `${getLang(ui_labels_app.title_prefix)} ${getLang(ui_labels_app.now)}`;
+  `${getLang(ui_labels_app.title_prefix)} ${getLang(ui_labels_app.now)}`;
+
+	appTitleElement.style.fontSize = "2.0em";
+	appTitleElement.style.fontWeight = "bold";
 	
 	// Software attribution and contact information
 	let appCredits = document.getElementById("appCredits");
